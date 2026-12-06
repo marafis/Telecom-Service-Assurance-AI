@@ -1,0 +1,85 @@
+
+{
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "network_area_id": "AREA-001",
+      "title": "Fiber network high utilization",
+      "severity": "major",
+      "status": "open",
+      "description": "High utilization is causing increased latency and packet loss.",
+      "created_at": "2026-12-02T18:00:00Z",
+      "resolved_at": null
+    },
+    {
+      "incident_id": "INC-002",
+      "network_area_id": "AREA-001",
+      "title": "Fiber capacity degradation",
+      "severity": "minor",
+      "status": "open",
+      "description": "Capacity constraints are affecting broadband performance.",
+      "created_at": "2026-12-02T19:30:00Z",
+      "resolved_at": null
+    },
+    {
+      "incident_id": "INC-003",
+      "network_area_id": "AREA-002",
+      "title": "South fiber maintenance",
+      "severity": "minor",
+      "status": "resolved",
+      "description": "Scheduled maintenance completed successfully.",
+      "created_at": "2026-12-01T22:00:00Z",
+      "resolved_at": "2026-12-02T02:00:00Z"
+    },
+    {
+      "incident_id": "INC-004",
+      "network_area_id": "AREA-003",
+      "title": "5G radio congestion",
+      "severity": "major",
+      "status": "open",
+      "description": "Radio congestion is causing elevated latency and packet loss.",
+      "created_at": "2026-12-02T17:00:00Z",
+      "resolved_at": null
+    },
+    {
+      "incident_id": "INC-005",
+      "network_area_id": "AREA-004",
+      "title": "West fiber outage",
+      "severity": "critical",
+      "status": "resolved",
+      "description": "A fiber interruption was repaired and service restored.",
+      "created_at": "2026-11-30T10:00:00Z",
+      "resolved_at": "2026-11-30T13:00:00Z"
+    },
+    {
+      "incident_id": "INC-006",
+      "network_area_id": "AREA-005",
+      "title": "5G performance monitoring",
+      "severity": "minor",
+      "status": "open",
+      "description": "A monitoring investigation is ongoing; no customer impact confirmed.",
+      "created_at": "2026-12-02T15:00:00Z",
+      "resolved_at": null
+    },
+    {
+      "incident_id": "INC-007",
+      "network_area_id": "AREA-003",
+      "title": "5G transport latency",
+      "severity": "major",
+      "status": "open",
+      "description": "Transport network latency is contributing to degraded 5G performance.",
+      "created_at": "2026-12-02T18:15:00Z",
+      "resolved_at": null
+    },
+    {
+      "incident_id": "INC-008",
+      "network_area_id": "AREA-002",
+      "title": "Broadband packet loss investigation",
+      "severity": "minor",
+      "status": "closed",
+      "description": "Investigation completed; no ongoing network issue identified.",
+      "created_at": "2026-11-29T09:00:00Z",
+      "resolved_at": "2026-11-29T12:00:00Z"
+    }
+  ]
+}

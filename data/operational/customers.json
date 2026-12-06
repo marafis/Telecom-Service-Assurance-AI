@@ -1,0 +1,65 @@
+
+{
+  "customers": [
+    {
+      "customer_id": "CUST-001",
+      "name": "Alex Morgan",
+      "region": "North",
+      "contact_preference": "email"
+    },
+    {
+      "customer_id": "CUST-002",
+      "name": "Sarah Johnson",
+      "region": "South",
+      "contact_preference": "sms"
+    },
+    {
+      "customer_id": "CUST-003",
+      "name": "James Wilson",
+      "region": "East",
+      "contact_preference": "email"
+    },
+    {
+      "customer_id": "CUST-004",
+      "name": "Emma Brown",
+      "region": "West",
+      "contact_preference": "phone"
+    },
+    {
+      "customer_id": "CUST-005",
+      "name": "Daniel Taylor",
+      "region": "North",
+      "contact_preference": "email"
+    },
+    {
+      "customer_id": "CUST-006",
+      "name": "Olivia Davis",
+      "region": "South",
+      "contact_preference": "sms"
+    },
+    {
+      "customer_id": "CUST-007",
+      "name": "Noah Anderson",
+      "region": "East",
+      "contact_preference": "email"
+    },
+    {
+      "customer_id": "CUST-008",
+      "name": "Sophia Thomas",
+      "region": "West",
+      "contact_preference": "phone"
+    },
+    {
+      "customer_id": "CUST-009",
+      "name": "William Martin",
+      "region": "North",
+      "contact_preference": "email"
+    },
+    {
+      "customer_id": "CUST-010",
+      "name": "Isabella Clark",
+      "region": "South",
+      "contact_preference": "sms"
+    }
+  ]
+}

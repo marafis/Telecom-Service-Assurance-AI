@@ -1,0 +1,55 @@
+
+{
+  "network_areas": [
+    {
+      "network_area_id": "AREA-001",
+      "region": "North",
+      "technology": "Fiber",
+      "health_status": "degraded",
+      "utilization_percent": 94,
+      "latency_ms": 85,
+      "packet_loss_percent": 3.5,
+      "last_updated": "2026-12-02T21:30:00Z"
+    },
+    {
+      "network_area_id": "AREA-002",
+      "region": "South",
+      "technology": "Fiber",
+      "health_status": "healthy",
+      "utilization_percent": 45,
+      "latency_ms": 12,
+      "packet_loss_percent": 0.1,
+      "last_updated": "2026-12-02T21:35:00Z"
+    },
+    {
+      "network_area_id": "AREA-003",
+      "region": "East",
+      "technology": "5G",
+      "health_status": "degraded",
+      "utilization_percent": 89,
+      "latency_ms": 72,
+      "packet_loss_percent": 2.8,
+      "last_updated": "2026-12-02T21:20:00Z"
+    },
+    {
+      "network_area_id": "AREA-004",
+      "region": "West",
+      "technology": "Fiber",
+      "health_status": "healthy",
+      "utilization_percent": 38,
+      "latency_ms": 10,
+      "packet_loss_percent": 0.0,
+      "last_updated": "2026-12-02T21:40:00Z"
+    },
+    {
+      "network_area_id": "AREA-005",
+      "region": "South",
+      "technology": "5G",
+      "health_status": "healthy",
+      "utilization_percent": 52,
+      "latency_ms": 24,
+      "packet_loss_percent": 0.2,
+      "last_updated": "2026-12-02T21:25:00Z"
+    }
+  ]
+}

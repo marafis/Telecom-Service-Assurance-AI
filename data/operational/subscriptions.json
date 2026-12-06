@@ -1,0 +1,85 @@
+
+{
+  "subscriptions": [
+    {
+      "subscription_id": "SUB-001",
+      "customer_id": "CUST-001",
+      "service_type": "broadband",
+      "plan": "Fiber 1Gbps",
+      "status": "active",
+      "network_area_id": "AREA-001"
+    },
+    {
+      "subscription_id": "SUB-002",
+      "customer_id": "CUST-001",
+      "service_type": "mobile",
+      "plan": "Unlimited 5G",
+      "status": "suspended",
+      "network_area_id": "AREA-002"
+    },
+    {
+      "subscription_id": "SUB-003",
+      "customer_id": "CUST-002",
+      "service_type": "broadband",
+      "plan": "Fiber 500Mbps",
+      "status": "active",
+      "network_area_id": "AREA-002"
+    },
+    {
+      "subscription_id": "SUB-004",
+      "customer_id": "CUST-003",
+      "service_type": "mobile",
+      "plan": "5G Premium",
+      "status": "active",
+      "network_area_id": "AREA-003"
+    },
+    {
+      "subscription_id": "SUB-005",
+      "customer_id": "CUST-004",
+      "service_type": "broadband",
+      "plan": "Fiber 1Gbps",
+      "status": "inactive",
+      "network_area_id": "AREA-004"
+    },
+    {
+      "subscription_id": "SUB-006",
+      "customer_id": "CUST-005",
+      "service_type": "broadband",
+      "plan": "Fiber 500Mbps",
+      "status": "active",
+      "network_area_id": "AREA-001"
+    },
+    {
+      "subscription_id": "SUB-007",
+      "customer_id": "CUST-006",
+      "service_type": "mobile",
+      "plan": "5G Standard",
+      "status": "active",
+      "network_area_id": "AREA-005"
+    },
+    {
+      "subscription_id": "SUB-008",
+      "customer_id": "CUST-007",
+      "service_type": "broadband",
+      "plan": "Fiber 300Mbps",
+      "status": "active",
+      "network_area_id": "AREA-003"
+    },
+    {
+      "subscription_id": "SUB-009",
+      "customer_id": "CUST-008",
+      "service_type": "mobile",
+      "plan": "5G Premium",
+      "status": "active",
+      "network_area_id": "AREA-004"
+    },
+    {
+      "subscription_id": "SUB-010",
+      "customer_id": "CUST-009",
+      "service_type": "broadband",
+      "plan": "Fiber 1Gbps",
+      "status": "active",
+      "network_area_id": "AREA-005"
+    }
+  ]
+}
