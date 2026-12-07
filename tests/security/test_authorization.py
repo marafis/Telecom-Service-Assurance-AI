@@ -150,3 +150,89 @@ def test_unknown_user_is_denied(authorization_store):
 
     assert decision.allowed is False
     assert decision.reason == "USER_ROLE_NOT_FOUND"
+
+def test_network_engineer_can_read_knowledge_in_assigned_area(
+        authorization_store,
+):
+    decision = authorize(
+        create_identity("USER-002"),
+        Operation.READ_KNOWLEDGE,
+        ResourceType.NETWORK_AREA,
+        "AREA-003",
+        authorization_store,
+    )
+
+    assert decision.allowed is True
+    assert decision.reason == "AUTHORIZED"
+
+
+def test_network_engineer_cannot_read_knowledge_in_unassigned_area(
+        authorization_store,
+):
+    decision = authorize(
+        create_identity("USER-002"),
+        Operation.READ_KNOWLEDGE,
+        ResourceType.NETWORK_AREA,
+        "AREA-001",
+        authorization_store,
+    )
+
+    assert decision.allowed is False
+    assert decision.reason == "RESOURCE_ACCESS_DENIED"
+
+
+def test_supervisor_can_read_knowledge_in_any_area(
+        authorization_store,
+):
+    decision = authorize(
+        create_identity("USER-003"),
+        Operation.READ_KNOWLEDGE,
+        ResourceType.NETWORK_AREA,
+        "AREA-001",
+        authorization_store,
+    )
+
+    assert decision.allowed is True
+    assert decision.reason == "AUTHORIZED"
+
+
+def test_support_agent_cannot_read_network_knowledge(
+        authorization_store,
+):
+    decision = authorize(
+        create_identity("USER-001"),
+        Operation.READ_KNOWLEDGE,
+        ResourceType.NETWORK_AREA,
+        "AREA-001",
+        authorization_store,
+    )
+
+    assert decision.allowed is False
+    assert decision.reason == "OPERATION_NOT_PERMITTED"
+
+def test_existing_network_area_is_valid(authorization_store):
+    assert authorization_store.resource_exists(
+        ResourceType.NETWORK_AREA,
+        "AREA-001",
+    ) is True
+
+
+def test_unknown_network_area_is_invalid(authorization_store):
+    assert authorization_store.resource_exists(
+        ResourceType.NETWORK_AREA,
+        "AREA-999",
+    ) is False
+
+
+def test_existing_customer_is_valid(authorization_store):
+    assert authorization_store.resource_exists(
+        ResourceType.CUSTOMER,
+        "CUST-001",
+    ) is True
+
+
+def test_unknown_customer_is_invalid(authorization_store):
+    assert authorization_store.resource_exists(
+        ResourceType.CUSTOMER,
+        "CUST-999",
+    ) is False

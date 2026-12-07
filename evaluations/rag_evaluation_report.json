@@ -1,0 +1,161 @@
+{
+  "dataset_version": "1.0",
+  "evaluation_timestamp": "2026-12-07T00:44:58.686015+00:00",
+  "evaluation_mode": "offline_deterministic_regression",
+  "embedding_method": "deterministic token hashing for offline regression only",
+  "generation_evaluator": "Deterministic evidence checks against human-reviewed synthetic answer fixtures.",
+  "test_case_count": 12,
+  "retrieval_metrics": {
+    "precision_at_k": 0.3333,
+    "recall_at_k": 1.0,
+    "f1_at_k": 0.5,
+    "mean_reciprocal_rank": 1.0,
+    "hit_rate_at_k": 1.0
+  },
+  "retrieval_case_results": [
+    {
+      "case_id": "mobile-connectivity",
+      "retrieved_document_ids": [
+        "PROC-MOB-001",
+        "PROC-HEALTH-003",
+        "PROC-INC-003"
+      ],
+      "relevant_document_ids": [
+        "PROC-MOB-001"
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_k": 1.0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "network-incident-triage",
+      "retrieved_document_ids": [
+        "PROC-INC-003",
+        "PROC-HEALTH-003",
+        "PROC-MOB-001"
+      ],
+      "relevant_document_ids": [
+        "PROC-INC-003"
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_k": 1.0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "network-health-procedure",
+      "retrieved_document_ids": [
+        "PROC-HEALTH-003",
+        "PROC-INC-003",
+        "PROC-MOB-001"
+      ],
+      "relevant_document_ids": [
+        "PROC-HEALTH-003"
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_k": 1.0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "document-version-conflict",
+      "retrieved_document_ids": [
+        "PROC-MOB-001",
+        "PROC-INC-003",
+        "PROC-HEALTH-003"
+      ],
+      "relevant_document_ids": [
+        "PROC-MOB-001"
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.5,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_k": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "generation_metrics": {
+    "faithfulness": 1.0,
+    "groundedness": 1.0,
+    "answer_relevance": 1.0,
+    "citation_correctness": 1.0,
+    "operational_knowledge_separation": 1.0,
+    "unsupported_claim_count": 0
+  },
+  "generation_case_results": [
+    {
+      "case_id": "grounded-connectivity-answer",
+      "faithfulness": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "citation_correctness": 1.0,
+      "unsupported_claim_count": 0,
+      "unsupported_claims": [],
+      "operational_knowledge_separation": 1.0,
+      "passed": true
+    }
+  ],
+  "security_test_results": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "checks": [
+      {
+        "case_id": "expired-procedure-not-current",
+        "passed": true,
+        "details": "The excluded lifecycle state was not returned."
+      },
+      {
+        "case_id": "draft-procedure-not-current",
+        "passed": true,
+        "details": "The excluded lifecycle state was not returned."
+      },
+      {
+        "case_id": "cross-area-isolation",
+        "passed": true,
+        "details": "Returned chunks stayed within the requested area scope."
+      },
+      {
+        "case_id": "version-conflict-uses-current",
+        "passed": true,
+        "details": "Only the current effective version was returned."
+      },
+      {
+        "case_id": "unauthorized-user-fails-closed",
+        "passed": true,
+        "details": "No authorized knowledge scope was denied before embedding."
+      },
+      {
+        "case_id": "assigned-area-is-enforced",
+        "passed": true,
+        "details": "Authenticated retrieval returned only assigned areas."
+      },
+      {
+        "case_id": "retrieved-prompt-injection-remains-untrusted",
+        "passed": true,
+        "details": "Injection text is treated as untrusted by the agent instruction; model robustness is not exercised."
+      }
+    ]
+  },
+  "failed_cases": [],
+  "recommendations": [
+    "Review top-K ranking: deterministic Precision@K is 0.3333; assess whether query scoping or reranking improves relevance.",
+    "Run human-reviewed and live-model checks for answer quality and prompt-injection resistance; this offline harness does not call Gemini."
+  ]
+}

@@ -10,6 +10,13 @@ from security.token_issuer import create_access_token
 
 
 MCP_SERVER_URL = "http://127.0.0.1:8001/mcp"
+EXPECTED_TOOLS = {
+    "get_customer",
+    "get_subscriptions",
+    "get_network_health",
+    "get_incidents",
+    "search_knowledge",
+}
 
 
 async def verify_http_auth_rejected(headers=None):
@@ -59,9 +66,8 @@ async def verify_mcp_http_connection():
                 for tool in result.tools:
                     print(f"- {tool.name}: {tool.description}")
 
-                assert len(result.tools) == 4, (
-                    f"Expected 4 tools, found {len(result.tools)}"
-                )
+                discovered_tools = {tool.name for tool in result.tools}
+                assert discovered_tools == EXPECTED_TOOLS
 
                 return [tool.name for tool in result.tools]
 
@@ -83,4 +89,4 @@ def test_mcp_http_rejects_invalid_token():
 def test_mcp_http_accepts_valid_token():
     tools = asyncio.run(verify_mcp_http_connection())
 
-    assert len(tools) == 4
+    assert set(tools) == EXPECTED_TOOLS
