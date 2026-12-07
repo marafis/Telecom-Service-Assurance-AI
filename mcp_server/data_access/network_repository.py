@@ -24,3 +24,13 @@ def get_network_area_by_id(network_area_id: str) -> dict | None:
             return network_area
 
     return None
+
+def get_all_network_areas() -> list[dict]:
+    """
+    Retrieve all network areas.
+    """
+
+    with NETWORK_FILE.open(encoding="utf-8") as file:
+        data = json.load(file)
+
+    return data["network_areas"]

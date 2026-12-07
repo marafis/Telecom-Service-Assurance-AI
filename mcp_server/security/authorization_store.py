@@ -1,3 +1,6 @@
+from mcp_server.data_access.network_repository import (
+    get_all_network_areas,
+)
 
 from mcp_server.security.policies import (
     ResourceType,
@@ -42,18 +45,23 @@ class InMemoryAuthorizationStore:
             resource_type: ResourceType,
             resource_id: str,
     ) -> bool:
-        # Temporary local implementation.
-        # We'll replace this with authoritative resource validation.
-        known_resources = {
-            ResourceType.CUSTOMER: {
-                f"CUST-{number:03d}" for number in range(1, 11)
-            },
-            ResourceType.NETWORK_AREA: {
-                f"AREA-{number:03d}" for number in range(1, 6)
-            },
-        }
 
-        return resource_id in known_resources.get(resource_type, set())
+        if resource_type == ResourceType.NETWORK_AREA:
+            network_areas = get_all_network_areas()
+
+            return any(
+                area["network_area_id"] == resource_id
+                for area in network_areas
+            )
+
+        if resource_type == ResourceType.CUSTOMER:
+            known_customers = {
+                f"CUST-{number:03d}" for number in range(1, 11)
+            }
+
+            return resource_id in known_customers
+
+        return False
 
     def has_resource_access(
             self,

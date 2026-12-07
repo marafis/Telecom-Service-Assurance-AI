@@ -1,14 +1,12 @@
-
 from dotenv import load_dotenv
+
+# Load Google Cloud configuration.
+load_dotenv()
 
 from google.adk.apps import App
 from google.adk.runners import InMemoryRunner
 
 from app.agent.agent import root_agent
-
-
-# Load Google Cloud configuration.
-load_dotenv()
 
 # Wrap the root agent in an ADK application.
 app = App(

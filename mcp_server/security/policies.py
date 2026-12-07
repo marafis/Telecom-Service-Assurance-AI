@@ -14,6 +14,7 @@ class Operation(StrEnum):
     READ_NETWORK_HEALTH = "read_network_health"
     READ_INCIDENTS = "read_incidents"
     CREATE_ESCALATION = "create_escalation"
+    READ_KNOWLEDGE = "read_knowledge"
 
 
 class ResourceType(StrEnum):
@@ -48,6 +49,7 @@ ROLE_POLICIES = {
         operations=frozenset({
             Operation.READ_NETWORK_HEALTH,
             Operation.READ_INCIDENTS,
+            Operation.READ_KNOWLEDGE,
         }),
         resource_type=ResourceType.NETWORK_AREA,
         resource_scope=ResourceScope.ASSIGNED,
@@ -57,6 +59,7 @@ ROLE_POLICIES = {
         operations=frozenset({
             Operation.READ_NETWORK_HEALTH,
             Operation.READ_INCIDENTS,
+            Operation.READ_KNOWLEDGE,
         }),
         resource_type=ResourceType.NETWORK_AREA,
         resource_scope=ResourceScope.ALL,
